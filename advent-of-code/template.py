@@ -1,0 +1,20 @@
+# https://...
+import sys
+from pathlib import Path
+
+# Añadir la raíz del proyecto a sys.path
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from readTests import get_test_list
+# ---
+
+
+# ---
+if len(sys.argv) < 2:
+    print("Falta el archivo")
+    exit()
+
+input_file = sys.argv[1]
+tests = get_test_list(input_file)
+
