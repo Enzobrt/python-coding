@@ -17,4 +17,3 @@ if len(sys.argv) < 2:
 
 input_file = sys.argv[1]
 tests = get_test_list(input_file)
-
