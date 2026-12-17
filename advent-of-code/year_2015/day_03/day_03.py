@@ -9,9 +9,66 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from readTests import get_test_list
 
 
+def get_visited_houses_number(directions):
+    houses = {(0, 0)}
+    current_x = 0
+    current_y = 0
+    for direction in directions:
+        if direction == "^":
+            current_y += 1
+        if direction == "v":
+            current_y -= 1
+        if direction == "<":
+            current_x -= 1
+        if direction == ">":
+            current_x += 1
+        houses.add((current_x, current_y))
+    return len(houses)
+
+
+def get_houses_santa_robosanta(directions):
+    print(directions)
+    houses = {(0, 0)}
+    santa_x = 0
+    santa_y = 0
+    robosanta_x = 0
+    robosanta_y = 0
+    for index, direction in enumerate(directions):
+        if index % 2 == 0:
+            match direction:
+                case "^":
+                    santa_y += 1
+                case "v":
+                    santa_y -= 1
+                case "<":
+                    santa_x -= 1
+                case ">":
+                    santa_x += 1
+            houses.add((santa_x, santa_y))
+        else:
+            match direction:
+                case "^":
+                    robosanta_y += 1
+                case "v":
+                    robosanta_y -= 1
+                case "<":
+                    robosanta_x -= 1
+                case ">":
+                    robosanta_x += 1
+            houses.add((robosanta_x, robosanta_y))
+    return len(houses)
+
+
 if len(sys.argv) < 2:
     print("Falta el archivo")
     exit()
 
 input_file = sys.argv[1]
 tests = get_test_list(input_file)
+
+for test in tests:
+    # visited_houses = get_visited_houses_number(test)
+    # print(f"number of visited houses: {visited_houses}")
+
+    visited_houses = get_houses_santa_robosanta(test)
+    print(f"number of visited houses: {visited_houses}")
