@@ -7,10 +7,16 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from readTests import get_test_list
-# ---
 
 
-# ---
+def parte_uno():
+    pass
+
+
+def parte_dos():
+    pass
+
+
 if len(sys.argv) < 2:
     print("Falta el archivo")
     exit()

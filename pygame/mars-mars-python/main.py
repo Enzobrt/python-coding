@@ -1,3 +1,4 @@
+# TODO: Separar en diferentes archivos
 # TODO: Poner comentarios
 # TODO: Poner warning de mucho velocidad
 
