@@ -10,7 +10,7 @@ run_cases_1 = [
     ("input", "expected_output"), run_cases_1,
 )
 def test_parte_uno(input, expected_output):
-    print("Parte 1")
+    print("\nParte 1\n")
     result = parte_uno(input)
     print(f"Expected: {expected_output}")
     print(f"Actual:   {result}")
@@ -26,7 +26,7 @@ run_cases_2 = [
     ("input", "expected_output"), run_cases_2,
 )
 def test_parte_dos(input, expected_output):
-    print("Parte 2")
+    print("\nParte 2\n")
     result = parte_dos(input)
     print(f"Expected: {expected_output}")
     print(f"Actual:   {result}")

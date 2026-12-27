@@ -1,5 +1,5 @@
 import pytest
-from main import parte_uno
+from main import parte_uno, parte_dos
 
 run_cases_1 = [
     (["turn on 0,0 through 999,999"], 1_000_000),
@@ -19,18 +19,18 @@ def test_parte_uno(input, expected_output):
     assert result == expected_output
 
 
-# run_cases_2 = [
-#     ("hello", None)
-# ]
-#
-#
-# @pytest.mark.parametrize(
-#     ("input", "expected_output"), run_cases_2,
-# )
-# def test_parte_dos(input, expected_output):
-#     print("Parte 2")
-#     result = parte_dos(input)
-#     print(f"Expected: {expected_output}")
-#     print(f"Actual:   {result}")
-#     assert result == expected_output
-#
+run_cases_2 = [
+    (["turn on 0,0 through 0,0"], 1),
+    (["toggle 0,0 through 999,999"], 2_000_000)
+]
+
+
+@pytest.mark.parametrize(
+    ("input", "expected_output"), run_cases_2,
+)
+def test_parte_dos(input, expected_output):
+    print("Parte 2")
+    result = parte_dos(input)
+    print(f"Expected: {expected_output}")
+    print(f"Actual:   {result}")
+    assert result == expected_output

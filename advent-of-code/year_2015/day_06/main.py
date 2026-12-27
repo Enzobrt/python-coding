@@ -50,14 +50,62 @@ def parte_uno(instructions):
                 for x in range(formated_instruction[0], formated_instruction[2] + 1):
                     grid[y][x] = not grid[y][x]
 
-    print(formated_instruction)
-
     for y in range(len(grid)):
         for x in range(len(grid)):
             if grid[y][x]:
                 light_on += 1
 
     return light_on
+
+
+def parte_dos(instructions):
+    grid = [[0 for _ in range(1000)] for _ in range(1000)]
+    total_brightness = 0
+
+    for instruction in instructions:
+        instruction = instruction.split(" ")
+        instruction.pop(instruction.index("through"))
+        try:
+            instruction.pop(instruction.index("turn"))
+        except ValueError:
+            pass
+
+        if "on" in instruction:
+            instruction.pop(instruction.index("on"))
+            joined_instruction = ",".join(instruction)
+            formated_instruction = [int(axis)
+                                    for axis in joined_instruction.split((","))]
+
+            for y in range(formated_instruction[1], formated_instruction[3] + 1):
+                for x in range(formated_instruction[0], formated_instruction[2] + 1):
+                    grid[y][x] += 1
+
+        if "off" in instruction:
+            instruction.pop(instruction.index("off"))
+            joined_instruction = ",".join(instruction)
+            formated_instruction = [int(axis)
+                                    for axis in joined_instruction.split((","))]
+
+            for y in range(formated_instruction[1], formated_instruction[3] + 1):
+                for x in range(formated_instruction[0], formated_instruction[2] + 1):
+                    grid[y][x] = max(0, grid[y][x] - 1)
+
+        if "toggle" in instruction:
+            instruction.pop(instruction.index("toggle"))
+            joined_instruction = ",".join(instruction)
+            formated_instruction = [int(axis)
+                                    for axis in joined_instruction.split((","))]
+
+            for y in range(formated_instruction[1], formated_instruction[3] + 1):
+                for x in range(formated_instruction[0], formated_instruction[2] + 1):
+                    grid[y][x] += 2
+
+    for y in range(len(grid)):
+        for x in range(len(grid)):
+            if grid[y][x]:
+                total_brightness += grid[y][x]
+
+    return total_brightness
 
 
 if __name__ == "__main__":
@@ -68,5 +116,5 @@ if __name__ == "__main__":
     input_file = sys.argv[1]
     tests = get_test_list(input_file)
 
-    for test in tests:
-        print(parte_uno(test))
+    # print(parte_uno(tests))
+    print(parte_dos(tests))
